@@ -311,7 +311,13 @@ const missionSentence =
 let missionStarted = false;
 let cvReady = false;
 
+function resetCvScroll() {
+	if (!cvScroll) return;
+	cvScroll.scrollTop = 0;
+}
+
 function revealCv() {
+	resetCvScroll();
 	if (cvReady) return;
 	cvReady = true;
 	mission?.classList.add("is-cv-visible");
@@ -358,6 +364,7 @@ let touchStartY: number | null = null;
 
 function switchView(nextView: View): boolean {
 	if (nextView === currentView || switching) return false;
+	if (nextView === "mission") resetCvScroll();
 	currentView = nextView;
 	switching = true;
 	document.body.classList.toggle("view-mission", nextView === "mission");
