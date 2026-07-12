@@ -316,11 +316,26 @@ function resetCvScroll() {
 	cvScroll.scrollTop = 0;
 }
 
+function trackMissionCursor() {
+	if (!missionCopy) return;
+	if (cvReady || window.innerWidth > 759) {
+		missionCopy.style.removeProperty("--mission-track-x");
+		return;
+	}
+
+	const visibleWidth = missionCopy.getBoundingClientRect().width;
+	const cursorRightAtCenter = window.innerWidth / 2 - visibleWidth / 2 + missionCopy.scrollWidth;
+	const viewportInset = Math.max(16, window.innerWidth * 0.04);
+	const shift = Math.min(0, window.innerWidth - viewportInset - cursorRightAtCenter);
+	missionCopy.style.setProperty("--mission-track-x", `${shift}px`);
+}
+
 function revealCv() {
 	resetCvScroll();
 	if (cvReady) return;
 	cvReady = true;
 	mission?.classList.add("is-cv-visible");
+	missionCopy?.style.removeProperty("--mission-track-x");
 	cvScroll?.focus({ preventScroll: true });
 }
 
@@ -342,11 +357,12 @@ function typeMission() {
 		const character = missionSentence[index];
 		if (character === undefined) {
 			missionCursor.classList.add("is-finished");
-		window.setTimeout(revealCv, reduceMotion ? 200 : 650);
+			window.setTimeout(revealCv, reduceMotion ? 200 : 650);
 			return;
 		}
 
 		missionText.textContent += character;
+		trackMissionCursor();
 		index += 1;
 		const pause = character === " " ? 28 : 44;
 		window.setTimeout(typeNext, pause);
@@ -456,4 +472,7 @@ typeIntroduction();
 if (location.hash === "#mission") switchView("mission");
 sizeSolidsCanvas();
 drawSolids(performance.now());
-window.addEventListener("resize", sizeSolidsCanvas);
+window.addEventListener("resize", () => {
+	sizeSolidsCanvas();
+	trackMissionCursor();
+});

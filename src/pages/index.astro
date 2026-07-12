@@ -722,6 +722,13 @@ const title = "SchrodingerZhu";
 			transform: translateY(-2rem);
 		}
 
+		.mission:not(.is-cv-visible) .mission__copy.is-active {
+			transform: translate(calc(-50% + var(--mission-track-x, 0px)), -50%);
+			transition:
+				opacity 700ms ease,
+				transform 90ms linear;
+		}
+
 		.mission.is-cv-visible .mission__copy {
 			top: 1.35rem;
 			transform: translate(-50%, 0) scale(0.48);
