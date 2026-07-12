@@ -1,0 +1,801 @@
+<div id="cv-scroll" class="cv-shell" aria-label="Curriculum vitae" tabindex="0">
+	<article class="cv">
+		<header class="cv__header cv-reveal">
+			<p class="cv__eyebrow">Curriculum Vitae</p>
+			<h2>Yifan Zhu</h2>
+			<address class="cv__contact">
+				<a id="cv-email" role="link" tabindex="0" aria-label="Email address; hover or focus to reveal">
+					(λ xyz . z@y.x) edu rochester yifanzhu
+				</a>
+				<a href="https://github.com/schrodingerzhu">github.com/schrodingerzhu</a>
+				<a href="https://orcid.org/0009-0000-6718-7787">ORCID 0009-0000-6718-7787</a>
+			</address>
+		</header>
+
+		<div class="cv__grid">
+			<section class="cv__section cv__section--half cv-reveal">
+				<h2>Education</h2>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://www.rochester.edu/">University of Rochester</a></h3>
+						<time>2022/09 — present</time>
+					</header>
+					<p class="cv-entry__meta">
+						<em>Ph.D. in Computer Science</em>
+						<span>Rochester, NY, USA</span>
+					</p>
+					<p>
+						Advised by Prof. Chen Ding. Research focuses on modern cache systems and
+						compiler optimization, specifically constructing mathematical models to
+						bridge memory reuse and execution parallelism.
+					</p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3>
+							<a href="https://www.cuhk.edu.cn/en">
+								Chinese University of Hong Kong, Shenzhen
+							</a>
+						</h3>
+						<time>2018/09 — 2022/06</time>
+					</header>
+					<p class="cv-entry__meta">
+						<em>Bachelor of Engineering</em>
+						<span>Shenzhen, Guangdong, China</span>
+					</p>
+					<p>
+						MGPA 3.8+ (Rank 5). Annual Dean's List student (2018–2022) with
+						academic scholarships. Recipient of the “Outstanding Graduate” award,
+						the institution's highest academic honor.
+					</p>
+				</article>
+			</section>
+
+			<section class="cv__section cv__section--half cv-reveal">
+				<h2>Work Experience</h2>
+
+				<article class="cv-entry">
+					<header>
+						<h3>Software Engineer (Intern)</h3>
+						<time>2026/06 — present</time>
+					</header>
+					<p class="cv-entry__meta"><em>Google LLC</em><span>Sunnyvale, CA, USA</span></p>
+					<p>
+						Member of the Compiler Toolchain Team. Continuing development of the
+						LLVM libc open-source project, enhancing the baremetal heap allocator
+						with new data structures and static and runtime analysis tools.
+					</p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3>Compiler Engineer (Intern)</h3>
+						<time>2024/06 — 2024/12</time>
+					</header>
+					<p class="cv-entry__meta">
+						<em>NVIDIA Corporation</em><span>Santa Clara, CA, USA</span>
+					</p>
+					<p>
+						Member of the Compiler Frontend Team. Explored tile-based programming
+						models in C++ and developed advanced compiler optimizations and
+						intermediate representation designs using the MLIR framework.
+					</p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3>Database Kernel Engineer (Intern)</h3>
+						<time>2021/06 — 2022/08</time>
+					</header>
+					<p class="cv-entry__meta"><em>PingCAP, Inc.</em><span>Shanghai, China</span></p>
+					<p>
+						Member of the Analytical Storage Group for TiFlash, TiDB's columnar
+						analytical engine. Designed and implemented a configurable on-disk file
+						storage format and a portable SIMD execution framework. Refactored the
+						core compilation toolchain to prepare TiFlash for public open-source
+						release.
+					</p>
+				</article>
+			</section>
+
+			<section class="cv__section cv__section--compact cv-reveal">
+				<h2>Teaching Experience</h2>
+
+				<article class="cv-entry">
+					<header>
+						<h3>CSC244/444 · Graduate TA</h3>
+						<time>Fall 2023</time>
+					</header>
+					<p class="cv-entry__meta"><em>Machine Reasoning</em><span>12 students</span></p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3>CSC252/452 · Graduate TA</h3>
+						<time>Spring 2023</time>
+					</header>
+					<p class="cv-entry__meta">
+						<em>Computer Organization</em><span>62 students</span>
+					</p>
+				</article>
+			</section>
+
+			<section class="cv__section cv__section--wide cv-reveal">
+				<h2>Projects</h2>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://github.com/llvm/llvm-project">LLVM</a></h3>
+						<span>★ 39.2k · 2022 — present</span>
+					</header>
+					<p>
+						Modular and reusable compiler and toolchain technologies. Maintainer for
+						<code>llvm-libc</code> (<code>pthread</code>), overseeing POSIX thread
+						support and core C library implementations. Active contributor to
+						subprojects including ThinLTO and libc optimization.
+					</p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://github.com/microsoft/snmalloc">SnMalloc</a></h3>
+						<span>★ 1.9k · 9.3M downloads · 2020 — present</span>
+					</header>
+					<p>
+						Experimental high-performance memory allocator by Microsoft Research
+						Cambridge. Author and maintainer of the official Rust bindings,
+						<a href="https://crates.io/crates/snmalloc-rs"><code>snmalloc-rs</code></a>,
+						achieving over 9.3M downloads on crates.io.
+					</p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://github.com/pingcap/tiflash">TiFlash</a></h3>
+						<span>★ 1.0k · 2021 — 2022</span>
+					</header>
+					<p>
+						Columnar analytical storage engine for TiDB. Designed and implemented a
+						configurable on-disk storage format and portable SIMD execution
+						framework. Refactored the compilation toolchain to enable its open-source
+						release.
+					</p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3>
+							<a href="https://github.com/schrodingerzhu/paguroidea">Paguroidea</a>
+						</h3>
+						<span>★ 55 · 2024 — present</span>
+					</header>
+					<p>
+						Fused parser generator with transparent semantic actions, enabling
+						efficient parsing with a clean separation of syntax and semantics.
+					</p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://github.com/reussir-lang/reussir">Reussir</a></h3>
+						<span>★ 22 · 2025 — present</span>
+					</header>
+					<p>
+						MLIR-based reuse analysis framework for functional languages. Exploring
+						token-based memory reuse analysis and regional mutability, bridging the
+						MLIR compiler ecosystem with functional programming.
+					</p>
+				</article>
+
+				<p class="cv__note">
+					Star and download statistics are from GitHub and crates.io on July 8, 2026.
+				</p>
+			</section>
+
+			<section class="cv__section cv__section--full cv-reveal">
+				<h2>Publications</h2>
+				<ol class="publications">
+					<li>
+						<strong>Deriving Symbolic AET using Cache Identity Equation</strong>
+						<span>Fangzhou Liu, Yifan Zhu, Yekai Pan, Chen Ding, Yanghui Wu.</span>
+						<em>HIPS 2026</em>
+					</li>
+					<li>
+						<strong>Sawtooth Wavefront Reordering: Enhanced CuTile FlashAttention on NVIDIA GB10</strong>
+						<span>Yifan Zhu, Yekai Pan, Chen Ding.</span>
+						<em>GPGPU 2026</em>
+					</li>
+					<li>
+						<strong>AutoLALA: Automatic Loop Algebraic Locality Analysis for AI and HPC Kernels</strong>
+						<span>Yifan Zhu, Yekai Pan, Yanghui Wu, Chen Ding.</span>
+						<em>CoRR 2026</em>
+					</li>
+					<li>
+						<strong>Fully Symbolic Analysis of Loop Locality: Using Imaginary Reuse to Infer Real Performance</strong>
+						<span>Yifan Zhu, Yekai Pan, Chen Ding, Yanghui Wu.</span>
+						<em>CoRR 2026</em>
+					</li>
+					<li>
+						<strong>Data Access Complexity: Monotonicity and Proportionality</strong>
+						<span>Chen Ding, Yifan Zhu.</span>
+						<em>MEMSYS 2025</em>
+					</li>
+					<li>
+						<strong>CalibQuant: 1-Bit KV Cache Quantization for Multimodal LLMs</strong>
+						<span>
+							Insu Han, Zeliang Zhang, Zhiyuan Wang, Yifan Zhu, Susan Liang,
+							Jiani Liu, Haiting Lin, Mingjie Zhao, Chenliang Xu, Kun Wan,
+							Wentian Zhao.
+						</span>
+						<em>LCFM 2025</em>
+					</li>
+					<li>
+						<strong>Paguroidea: Fused Parser Generator with Transparent Semantic Actions</strong>
+						<span>Yifan Zhu, Quartic Cat, Boluo Ge, Shaotong Sun.</span>
+						<em>CC 2024</em>
+					</li>
+					<li>
+						<strong>Measuring Data Access Latency in Large CPU Caches</strong>
+						<span>Shaotong Sun, Yifan Zhu, Xingzhi Ye, Chen Ding.</span>
+						<em>MEMSYS 2024</em>
+					</li>
+					<li>
+						<strong>Parallel Loop Locality Analysis for Symbolic Thread Counts</strong>
+						<span>
+							Fangzhou Liu, Yifan Zhu, Shaotong Sun, Chen Ding, Wesley Smith,
+							Kaave Seyed Hosseini.
+						</span>
+						<em>PACT 2024</em>
+					</li>
+					<li>
+						<strong>Scalable CP Decomposition for Tensor Learning using GPU Tensor Cores</strong>
+						<span>
+							Zeliang Zhang, Zhuo Liu, Susan Liang, Zhiyuan Wang, Yifan Zhu,
+							Chen Ding, Chenliang Xu.
+						</span>
+						<em>CoRR 2023</em>
+					</li>
+				</ol>
+			</section>
+
+			<section class="cv__section cv__section--half cv-reveal">
+				<h2>Professional Service</h2>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://ics2026.org/">International Conference on Supercomputing (ICS'26)</a></h3>
+						<time>2026</time>
+					</header>
+					<p><em>External Reviewer (Cycle 1 &amp; 2)</em></p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://www.computer.org/csdl/journal/td">IEEE Transactions on Dependable and Secure Computing</a></h3>
+						<time>2026</time>
+					</header>
+					<p><em>Reviewer (TDSC-2026-03)</em></p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://libc.llvm.org/Maintainers.html">LLVM Project</a></h3>
+						<time>2025 — present</time>
+					</header>
+					<p><em>Libc/Pthread Maintainer</em></p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://sigops.org/s/conferences/sosp/2025/cfp.html">SOSP'25 Artifact Evaluation Track</a></h3>
+						<time>2025</time>
+					</header>
+					<p><em>Program Committee</em></p>
+				</article>
+
+				<article class="cv-entry">
+					<header>
+						<h3><a href="https://conf.researchr.org/track/PPoPP-2024/PPoPP-2024-artifact-evaluation">PPoPP'24 Artifact Evaluation Track</a></h3>
+						<time>2023</time>
+					</header>
+					<p><em>Program Committee</em></p>
+				</article>
+			</section>
+
+			<div class="cv__stack">
+				<section class="cv__section cv-reveal">
+					<h2>Honors and Awards</h2>
+					<article class="cv-entry">
+						<header>
+							<h3>
+								<a href="https://opensource.googleblog.com/2024/06/google-open-source-peer-bonus-program-first-group-2024-recipients.html">
+									Google Open Source Peer Bonus Award
+								</a>
+							</h3>
+							<time>2024</time>
+						</header>
+						<p><em>Recipient, for contributions to <code>llvm-libc</code></em></p>
+					</article>
+				</section>
+
+				<section class="cv__section cv-reveal">
+					<h2>Fellowships and Grants</h2>
+					<article class="cv-entry">
+						<header>
+							<h3>Computer Science Department Ph.D. Student Stipend</h3>
+							<time>2022/09 — present</time>
+						</header>
+						<p>
+							<em>
+								Hajim School of Engineering and Applied Sciences, University of
+								Rochester
+							</em>
+						</p>
+					</article>
+				</section>
+			</div>
+
+			<aside class="cv__coda cv-reveal" aria-label="Logic easter egg">
+				<figure class="penrose">
+					<svg
+						viewBox="0 0 372 283"
+						role="img"
+						aria-labelledby="penrose-title penrose-description"
+					>
+						<title id="penrose-title">Penrose staircase</title>
+						<desc id="penrose-description">
+							An impossible staircase forming a closed loop that appears to ascend forever.
+						</desc>
+						<defs>
+							<path id="penrose-tread" d="m0 0 37 18-37 18-37-18z" />
+						</defs>
+						<g class="penrose__drawing">
+							<use href="#penrose-tread" x="242" y="18" />
+							<use href="#penrose-tread" x="205" y="28" />
+							<use href="#penrose-tread" x="168" y="38" />
+							<use href="#penrose-tread" x="131" y="48" />
+							<use href="#penrose-tread" x="94" y="58" />
+							<use href="#penrose-tread" x="57" y="68" />
+							<path class="penrose__face--dark" d="m279 36-37 18v-8l-37 18v-8l-37 18v-8l-37 18v-8l-37 18v77h185z" />
+
+							<use href="#penrose-tread" x="279" y="43" />
+							<path class="penrose__face--dark" d="m316 61v7l-37 18v-7z" />
+							<path class="penrose__face--light" d="m316 104-37-18v-7l-37-18v99h74z" />
+
+							<use href="#penrose-tread" x="94" y="78" />
+							<use href="#penrose-tread" x="131" y="88" />
+							<use href="#penrose-tread" x="168" y="98" />
+							<use href="#penrose-tread" x="205" y="108" />
+							<use href="#penrose-tread" x="242" y="118" />
+							<use href="#penrose-tread" x="279" y="93" />
+							<use href="#penrose-tread" x="316" y="68" />
+							<path class="penrose__face--dark" d="m353 86-37 18v7l-37 18v7l-37 18v113l111-54z" />
+							<path class="penrose__face--light" d="M20 159V86l37 18v-8l37 18v-8l37 18v-8l37 18v-8l37 18v-8l37 18v113z" />
+						</g>
+					</svg>
+				</figure>
+
+				<p class="goedel-formula" aria-label="Gödel sentence formula">
+					<i>G</i><sub>T</sub> ↔ ¬Prov<sub>T</sub>(⌜<i>G</i><sub>T</sub>⌝)
+				</p>
+			</aside>
+		</div>
+	</article>
+</div>
+
+<style>
+	.cv-shell {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		padding: 9rem 4vw 7rem;
+		overscroll-behavior: contain;
+		scrollbar-color: rgba(0, 0, 0, 0.35) transparent;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(2.5rem);
+		transition:
+			opacity 600ms ease 420ms,
+			transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 420ms,
+			visibility 0s linear 1.3s;
+	}
+
+	:global(.mission.is-cv-visible) .cv-shell {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 420ms, 420ms, 0s;
+	}
+
+	.cv-shell:focus {
+		outline: none;
+	}
+
+	.cv {
+		width: min(100%, 76rem);
+		margin: 0 auto;
+		padding-bottom: 4rem;
+		color: #111;
+		font-family: "Maple Mono", ui-monospace, monospace;
+	}
+
+	.cv__header {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(20rem, auto);
+		align-items: end;
+		gap: 2rem;
+		padding-bottom: 2rem;
+		border-bottom: 2px solid #111;
+	}
+
+	.cv__eyebrow {
+		grid-column: 1 / -1;
+		margin: 0 0 -1.4rem;
+		font-size: 0.68rem;
+		font-weight: 650;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.cv__header h2 {
+		margin: 0;
+		font-size: clamp(2.6rem, 6vw, 6.5rem);
+		font-weight: 650;
+		line-height: 0.85;
+		letter-spacing: -0.085em;
+	}
+
+	.cv__contact {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.45rem 1.1rem;
+		font-size: 0.72rem;
+		font-style: normal;
+		line-height: 1.4;
+	}
+
+	#cv-email {
+		cursor: pointer;
+		font-variant-ligatures: none;
+	}
+
+	#cv-email.is-deciphering {
+		text-decoration-style: dotted;
+	}
+
+	.cv a {
+		color: inherit;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.16em;
+	}
+
+	.cv__grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2.75rem 3rem;
+		padding-top: 3rem;
+	}
+
+	.cv__section {
+		grid-column: span 12;
+		min-width: 0;
+		padding-top: 0.85rem;
+		border-top: 1px solid #111;
+	}
+
+	.cv__section--half {
+		grid-column: span 6;
+	}
+
+	.cv__section--compact {
+		grid-column: span 4;
+	}
+
+	.cv__section--wide {
+		grid-column: span 8;
+	}
+
+	.cv__section--full {
+		grid-column: 1 / -1;
+	}
+
+	.cv__stack {
+		grid-column: span 6;
+		display: grid;
+		align-content: start;
+		gap: 2.75rem;
+	}
+
+	.cv__section > h2 {
+		margin: 0 0 1.5rem;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	.cv-entry + .cv-entry {
+		margin-top: 1.65rem;
+	}
+
+	.cv-entry header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.cv-entry h3 {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 680;
+		line-height: 1.35;
+		letter-spacing: -0.025em;
+	}
+
+	.cv-entry header > time,
+	.cv-entry header > span {
+		flex: none;
+		font-size: 0.66rem;
+		color: #555;
+		white-space: nowrap;
+	}
+
+	.cv-entry p {
+		margin: 0.55rem 0 0;
+		font-size: 0.72rem;
+		line-height: 1.65;
+	}
+
+	.cv-entry__meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		color: #444;
+	}
+
+	.cv-entry__meta span {
+		text-align: right;
+	}
+
+	.cv code {
+		padding: 0 0.16em;
+		background: #eee;
+		font: inherit;
+	}
+
+	.cv__note {
+		margin: 1.5rem 0 0;
+		font-size: 0.62rem;
+		color: #666;
+		font-style: italic;
+	}
+
+	.publications {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem 3rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: publications;
+	}
+
+	.publications li {
+		position: relative;
+		padding-left: 2rem;
+		counter-increment: publications;
+	}
+
+	.publications li::before {
+		position: absolute;
+		top: 0.08rem;
+		left: 0;
+		content: counter(publications, decimal-leading-zero);
+		font-size: 0.64rem;
+		color: #666;
+	}
+
+	.publications strong,
+	.publications span,
+	.publications em {
+		display: block;
+	}
+
+	.publications strong {
+		font-size: 0.82rem;
+		line-height: 1.45;
+		letter-spacing: -0.02em;
+	}
+
+	.publications span {
+		margin-top: 0.4rem;
+		font-size: 0.68rem;
+		line-height: 1.55;
+	}
+
+	.publications em {
+		margin-top: 0.25rem;
+		font-size: 0.65rem;
+		color: #555;
+	}
+
+
+
+	.cv__coda {
+		grid-column: 1 / -1;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 1.15rem;
+		width: min(100%, 30rem);
+		margin: 0.5rem 0 0 auto;
+		padding-top: 1.5rem;
+		border-top: 1px solid #ddd;
+		color: #777;
+		opacity: 0.72;
+	}
+
+	.penrose {
+		flex: 0 0 7.25rem;
+		margin: 0;
+	}
+
+	.penrose svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.penrose__drawing {
+		fill: #fff;
+		stroke: currentColor;
+		stroke-linejoin: round;
+		stroke-width: 1;
+	}
+
+	.penrose__face--dark {
+		fill: #999;
+	}
+
+	.penrose__face--light {
+		fill: #d2d2d2;
+	}
+
+	.goedel-formula {
+		margin: 0;
+		white-space: nowrap;
+		font-size: clamp(0.72rem, 0.9vw, 0.9rem);
+		font-weight: 450;
+		line-height: 1;
+		letter-spacing: -0.04em;
+	}
+
+	.goedel-formula i {
+		font-style: italic;
+	}
+
+	.goedel-formula sub {
+		font-size: 0.55em;
+	}
+
+	.cv-reveal {
+		opacity: 0;
+		transform: translateY(1.2rem);
+	}
+
+	:global(.mission.is-cv-visible) .cv-reveal {
+		animation: cv-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+	}
+
+	:global(.mission.is-cv-visible) .cv__grid > :nth-child(1) {
+		animation-delay: 520ms;
+	}
+
+	:global(.mission.is-cv-visible) .cv__grid > :nth-child(2) {
+		animation-delay: 600ms;
+	}
+
+	:global(.mission.is-cv-visible) .cv__grid > :nth-child(3) {
+		animation-delay: 680ms;
+	}
+
+	:global(.mission.is-cv-visible) .cv__grid > :nth-child(4) {
+		animation-delay: 760ms;
+	}
+
+	:global(.mission.is-cv-visible) .cv__grid > :nth-child(5) {
+		animation-delay: 840ms;
+	}
+
+	:global(.mission.is-cv-visible) .cv__grid > :nth-child(6) {
+		animation-delay: 920ms;
+	}
+
+	:global(.mission.is-cv-visible) .cv__header {
+		animation-delay: 440ms;
+	}
+
+	:global(.reduce-motion) .cv-shell {
+		transition: none;
+	}
+
+	:global(.reduce-motion .mission.is-cv-visible) .cv-reveal {
+		opacity: 1;
+		transform: none;
+		animation: none;
+	}
+
+	@keyframes cv-enter {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@media (max-width: 800px) {
+		.cv-shell {
+			padding: 7.5rem 1.25rem 5rem;
+		}
+
+		.cv__header {
+			grid-template-columns: 1fr;
+			align-items: start;
+		}
+
+		.cv__contact {
+			justify-content: flex-start;
+		}
+
+		.cv__grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+
+		.cv__section,
+		.cv__section--half,
+		.cv__section--compact,
+		.cv__section--wide,
+		.cv__section--full,
+		.cv__stack {
+			grid-column: 1;
+		}
+
+		.publications {
+			grid-template-columns: 1fr;
+		}
+
+
+
+		.cv__coda {
+			justify-content: center;
+			width: 100%;
+			gap: 0.85rem;
+			padding-top: 1.25rem;
+		}
+
+		.penrose {
+			flex-basis: 6.25rem;
+		}
+
+		.goedel-formula {
+			font-size: 0.72rem;
+		}
+
+		.cv-entry header,
+		.cv-entry__meta {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+
+		.cv-entry__meta span {
+			text-align: left;
+		}
+	}
+</style>

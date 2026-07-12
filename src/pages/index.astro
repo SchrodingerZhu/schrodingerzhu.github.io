@@ -1,0 +1,732 @@
+---
+import CurriculumVitae from "../components/CurriculumVitae.astro";
+const title = "SchrodingerZhu";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="A self-assembling ASCII portrait." />
+		<meta name="theme-color" content="#ffffff" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<img id="portrait-source" src="/img/face.jpg" alt="" hidden />
+		<canvas
+			id="portrait"
+			aria-label="An animated ASCII portrait. Select it to reveal the photograph."
+			role="button"
+			tabindex="0"
+		></canvas>
+		<section class="introduction" aria-label="Introduction">
+			<p class="introduction__copy">
+				<span id="hello-line" class="introduction__line introduction__hello"></span>
+				<span id="name-line" class="introduction__line introduction__name"></span>
+				<span id="typing-cursor" class="typing-cursor" aria-hidden="true"></span>
+			</p>
+		</section>
+
+		<div class="solids" aria-hidden="true">
+			<canvas id="platonic-solids"></canvas>
+		</div>
+		<button id="scroll-cue" class="scroll-cue" type="button" tabindex="-1" aria-label="Scroll down"></button>
+
+		<script>
+			interface Point {
+				x: number;
+				y: number;
+			}
+
+			interface ImageRect extends Point {
+				width: number;
+				height: number;
+			}
+
+			interface Particle extends Point {
+				char: string;
+				originX: number;
+				originY: number;
+				strength: number;
+				seed: number;
+			}
+
+			const canvas = document.querySelector<HTMLCanvasElement>("#portrait");
+			const context = canvas?.getContext("2d");
+			const image = document.querySelector<HTMLImageElement>("#portrait-source");
+
+			if (!canvas || !context || !image) {
+				throw new Error("Canvas is not available");
+			}
+
+			const fragments = [
+				"$ cargo build --release",
+				"$ agda --safe Main.agda",
+				"$ ghc -O2 -Wall Main.hs",
+				"data Expr = Var !Int | Lam Expr | App Expr Expr",
+				"eval env (App f x) = eval env f (eval env x)",
+				"open import Agda.Builtin.Equality",
+				"normalize : Term -> NormalForm",
+				"theorem progress : (e : Expr) -> Value e | Step e",
+				"fn borrow<'a, T>(value: &'a T) -> &'a T { value }",
+				"unsafe { core::hint::unreachable_unchecked() }",
+				"lambda calculus / dependent types / affine memory",
+			];
+			const glyphs = fragments.join("").replaceAll(" ", "");
+			const keyedPhoto = document.createElement("canvas");
+
+
+			let particles: Particle[] = [];
+			let imageRect: ImageRect = { x: 0, y: 0, width: 0, height: 0 };
+			let fontSize = 11;
+			let cellWidth = 7;
+			let cellHeight = 12;
+			let assembledAt = performance.now();
+			let revealAt: number | null = null;
+			let frame = 0;
+			let resizeTimer = 0;
+			const reduceMotion =
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+				new URLSearchParams(location.search).has("still");
+
+			const clamp = (value: number, min: number, max: number) =>
+				Math.min(max, Math.max(min, value));
+
+			const easeOut = (value: number) => {
+				const t = clamp(value, 0, 1);
+				return 1 - (1 - t) ** 4;
+			};
+
+			const easeInOut = (value: number) => {
+				const t = clamp(value, 0, 1);
+				return t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+			};
+
+			const hash = (value: number) => {
+				const result = Math.sin(value * 91.3458) * 47453.5453;
+				return result - Math.floor(result);
+			};
+
+			function sizeCanvas() {
+				const ratio = Math.min(window.devicePixelRatio || 1, 2);
+				canvas.width = Math.round(window.innerWidth * ratio);
+				canvas.height = Math.round(window.innerHeight * ratio);
+				canvas.style.width = window.innerWidth + "px";
+				canvas.style.height = window.innerHeight + "px";
+				context.setTransform(ratio, 0, 0, ratio, 0, 0);
+				context.textBaseline = "top";
+			}
+
+			function preparePhoto() {
+				const width = image.naturalWidth;
+				const height = image.naturalHeight;
+				keyedPhoto.width = width;
+				keyedPhoto.height = height;
+
+				const photoContext = keyedPhoto.getContext("2d", {
+					willReadFrequently: true,
+				});
+				if (!photoContext) return;
+
+				photoContext.drawImage(image, 0, 0);
+				const photo = photoContext.getImageData(0, 0, width, height);
+				const patchSize = Math.max(4, Math.floor(Math.min(width, height) * 0.035));
+				const corners: Array<[number, number]> = [
+					[0, 0],
+					[width - patchSize, 0],
+				];
+				let backgroundRed = 0;
+				let backgroundGreen = 0;
+				let backgroundBlue = 0;
+				let samples = 0;
+
+				for (const [originX, originY] of corners) {
+					for (let y = originY; y < originY + patchSize; y += 1) {
+						for (let x = originX; x < originX + patchSize; x += 1) {
+							const index = (y * width + x) * 4;
+							backgroundRed += photo.data[index] ?? 255;
+							backgroundGreen += photo.data[index + 1] ?? 255;
+							backgroundBlue += photo.data[index + 2] ?? 255;
+							samples += 1;
+						}
+					}
+				}
+
+				backgroundRed /= samples;
+				backgroundGreen /= samples;
+				backgroundBlue /= samples;
+				const featherWidth = Math.min(width, height) * 0.075;
+				const smoothstep = (minimum: number, maximum: number, value: number) => {
+					const t = clamp((value - minimum) / (maximum - minimum), 0, 1);
+					return t * t * (3 - 2 * t);
+				};
+
+				for (let y = 0; y < height; y += 1) {
+					for (let x = 0; x < width; x += 1) {
+						const index = (y * width + x) * 4;
+						const red = photo.data[index] ?? 255;
+						const green = photo.data[index + 1] ?? 255;
+						const blue = photo.data[index + 2] ?? 255;
+						const colorDistance = Math.hypot(
+							red - backgroundRed,
+							green - backgroundGreen,
+							blue - backgroundBlue,
+						);
+						const distanceToEdge = Math.min(
+							x,
+							y,
+							width - 1 - x,
+							height - 1 - y,
+						);
+						const backgroundAlpha = smoothstep(9, 42, colorDistance);
+						const edgeAlpha = smoothstep(0, featherWidth, distanceToEdge);
+						photo.data[index + 3] = Math.round(255 * backgroundAlpha * edgeAlpha);
+					}
+				}
+
+				photoContext.putImageData(photo, 0, 0);
+			}
+
+			function samplePortrait() {
+				const compact = window.innerWidth < 760;
+				const portraitAreaWidth = window.innerWidth * (compact ? 0.9 : 0.46);
+				const portraitAreaHeight = window.innerHeight * (compact ? 0.48 : 0.72);
+				fontSize = clamp(
+					Math.min(portraitAreaWidth / 60, portraitAreaHeight / 46),
+					7,
+					14,
+				);
+				cellWidth = fontSize * 0.62;
+				cellHeight = fontSize * 1.08;
+
+				const imageRatio = image.height / image.width;
+				const columns = clamp(
+					Math.floor(
+						Math.min(
+							portraitAreaWidth / cellWidth,
+							portraitAreaHeight / (imageRatio * cellWidth),
+						),
+					),
+					24,
+					112,
+				);
+				const rows = Math.max(
+					24,
+					Math.floor(
+						columns *
+							(imageRatio) *
+							(cellWidth / cellHeight),
+					),
+				);
+
+				const sampler = document.createElement("canvas");
+				sampler.width = columns;
+				sampler.height = rows;
+				const sampleContext = sampler.getContext("2d", {
+					willReadFrequently: true,
+				});
+				if (!sampleContext) return;
+
+				sampleContext.drawImage(image, 0, 0, columns, rows);
+				const pixels = sampleContext.getImageData(0, 0, columns, rows).data;
+				const luminanceAt = (x: number, y: number) => {
+					const px = clamp(x, 0, columns - 1);
+					const py = clamp(y, 0, rows - 1);
+					const index = (py * columns + px) * 4;
+					const red = pixels[index] ?? 0;
+					const green = pixels[index + 1] ?? 0;
+					const blue = pixels[index + 2] ?? 0;
+					return red * 0.2126 + green * 0.7152 + blue * 0.0722;
+				};
+
+				const corners = [
+					luminanceAt(0, 0),
+					luminanceAt(columns - 1, 0),
+					luminanceAt(0, rows - 1),
+					luminanceAt(columns - 1, rows - 1),
+				];
+				const background =
+					corners.reduce((sum, value) => sum + value, 0) / corners.length;
+				const lightBackground = background >= 128;
+				const width = columns * cellWidth;
+				const height = rows * cellHeight;
+				const centerX = compact ? window.innerWidth / 2 : window.innerWidth * 0.245;
+				const centerY = compact ? window.innerHeight * 0.31 : window.innerHeight * 0.44;
+				const offsetX = centerX - width / 2;
+				const offsetY = centerY - height / 2;
+
+				imageRect = { x: offsetX, y: offsetY, width, height };
+				particles = [];
+
+				for (let y = 0; y < rows; y += 1) {
+					for (let x = 0; x < columns; x += 1) {
+						const luminance = luminanceAt(x, y);
+						const foreground = lightBackground
+							? (background - luminance) / Math.max(background, 1)
+							: (luminance - background) / Math.max(255 - background, 1);
+						const edge =
+							Math.max(
+								Math.abs(luminance - luminanceAt(x + 1, y)),
+								Math.abs(luminance - luminanceAt(x, y + 1)),
+							) / 255;
+						const strength = clamp(
+							Math.max(foreground, edge * 1.45),
+							0,
+							1,
+						);
+
+						if (strength <= 0.055) continue;
+
+						const index = particles.length;
+						const seed = hash(index + 1);
+						const angle = seed * Math.PI * 2 + hash(index + 97) * 0.7;
+						const radius =
+							Math.max(width, height) * (0.58 + hash(index + 211) * 0.62);
+
+						particles.push({
+							char: glyphs[index % glyphs.length] ?? ".",
+							x: offsetX + x * cellWidth,
+							y: offsetY + y * cellHeight,
+							originX: centerX + Math.cos(angle) * radius,
+							originY: centerY + Math.sin(angle) * radius,
+							strength: strength ** 0.72,
+							seed,
+						});
+					}
+				}
+			}
+
+			function rebuild() {
+				sizeCanvas();
+				samplePortrait();
+				context.font =
+					"500 " +
+					fontSize +
+					"px 'Maple Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+				assembledAt = performance.now();
+			}
+
+			function assemblyFor(particle: Particle, elapsed: number) {
+				if (reduceMotion) return 1;
+				const delay = particle.seed * 620;
+				return easeOut((elapsed - delay) / 2_350);
+			}
+
+
+			function resetReveal() {
+				revealAt = null;
+				canvas.setAttribute(
+					"aria-label",
+					"An animated ASCII portrait. Select it to reveal the photograph.",
+				);
+				canvas.setAttribute("role", "button");
+				canvas.setAttribute("tabindex", "0");
+				canvas.style.cursor = "pointer";
+			}
+
+			function draw(now: number) {
+				frame = requestAnimationFrame(draw);
+				context.fillStyle = "#fff";
+				context.fillRect(0, 0, window.innerWidth, window.innerHeight);
+				if (particles.length === 0) return;
+
+				const elapsed = now - assembledAt;
+				let revealElapsed = revealAt === null ? -1 : now - revealAt;
+				if (revealElapsed >= 6_500) {
+					resetReveal();
+					revealElapsed = -1;
+				}
+
+				const photoIn =
+					revealElapsed < 0 ? 0 : easeInOut((revealElapsed - 80) / 1_150);
+				const photoOut =
+					revealElapsed < 0 ? 0 : easeInOut((revealElapsed - 4_650) / 1_150);
+				const photoAlpha = photoIn * (1 - photoOut);
+
+				if (photoAlpha > 0) {
+					context.save();
+					context.globalAlpha = photoAlpha;
+					context.drawImage(
+						keyedPhoto,
+						imageRect.x,
+						imageRect.y,
+						imageRect.width,
+						imageRect.height,
+					);
+					context.restore();
+				}
+
+				context.font =
+					"500 " +
+					fontSize +
+					"px 'Maple Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+
+				for (let index = 0; index < particles.length; index += 1) {
+					const particle = particles[index];
+					if (!particle) continue;
+					const assembly = assemblyFor(particle, elapsed);
+					const x =
+						particle.originX + (particle.x - particle.originX) * assembly;
+					const y =
+						particle.originY + (particle.y - particle.originY) * assembly;
+					const dissolve =
+						revealElapsed < 0
+							? 0
+							: easeOut((revealElapsed - particle.seed * 360) / 900);
+					const typeDelay = (index / particles.length) * 750;
+					const retype =
+						revealElapsed < 0
+							? 0
+							: easeOut((revealElapsed - 4_650 - typeDelay) / 620);
+					const visibility =
+						revealElapsed < 0 ? 1 : Math.max(1 - dissolve, retype);
+					const shimmer =
+						revealElapsed < 0
+							? 0.92 + 0.08 * Math.sin(now * 0.0028 + particle.seed * 30)
+							: 1;
+					const alpha =
+						(0.14 + particle.strength * 0.86) *
+						assembly *
+						visibility *
+						shimmer;
+
+					if (alpha <= 0.005) continue;
+					context.fillStyle = "rgba(0,0,0," + alpha + ")";
+					context.fillText(particle.char, x, y);
+				}
+			}
+
+			function reveal() {
+				if (revealAt !== null) return;
+				revealAt = performance.now();
+				canvas.setAttribute(
+					"aria-label",
+					"The color photograph revealed from the ASCII portrait.",
+				);
+				canvas.removeAttribute("role");
+				canvas.removeAttribute("tabindex");
+				canvas.style.cursor = "default";
+			}
+
+			canvas.addEventListener("click", (event) => {
+				reveal();
+			});
+
+			canvas.addEventListener("keydown", (event) => {
+				if (event.key === "Enter" || event.key === " ") {
+					event.preventDefault();
+					reveal();
+				}
+			});
+
+			window.addEventListener("resize", () => {
+				window.clearTimeout(resizeTimer);
+				resizeTimer = window.setTimeout(rebuild, 120);
+			});
+
+			function start() {
+				preparePhoto();
+				rebuild();
+				cancelAnimationFrame(frame);
+				if (new URLSearchParams(location.search).has("photo")) {
+					reveal();
+					revealAt = performance.now() - 1_600;
+				}
+				draw(performance.now());
+			}
+
+			if (image.complete) {
+				start();
+			} else {
+				image.addEventListener("load", start, { once: true });
+			}
+
+			document.fonts.load('500 16px "Maple Mono"').then(() => {
+				if (particles.length > 0) rebuild();
+			});
+		</script>
+		<section id="mission" class="mission" aria-label="Mission">
+			<p id="mission-copy" class="mission__copy">
+				<span id="mission-text"></span><span id="mission-cursor" class="typing-cursor" aria-hidden="true"></span>
+			</p>
+			<CurriculumVitae />
+		</section>
+		<script src="../scripts/hero.ts"></script>
+	</body>
+</html>
+
+<style is:global>
+	@font-face {
+		font-family: "Maple Mono";
+		src: url("/fonts/maple-mono/MapleMono-VF.woff2") format("woff2-variations");
+		font-style: normal;
+		font-weight: 100 1000;
+		font-display: swap;
+	}
+
+	:root {
+		color-scheme: light;
+		background: #fff;
+	}
+	* {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		overflow: hidden;
+		background: #fff;
+	}
+
+	#portrait {
+		position: fixed;
+		z-index: 0;
+		inset: 0;
+		display: block;
+		width: 100vw;
+		height: 100vh;
+		cursor: pointer;
+		transition: opacity 420ms ease, transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.introduction {
+		position: fixed;
+		z-index: 2;
+		top: 44%;
+		right: 4vw;
+		left: 50%;
+		transform: translateY(-50%);
+		pointer-events: none;
+		transition: opacity 420ms ease, transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+		font-family: "Maple Mono", ui-monospace, monospace;
+	}
+
+	.introduction__copy {
+		margin: 0;
+	}
+
+	.introduction__line {
+		display: block;
+		white-space: nowrap;
+	}
+
+	.introduction__hello {
+		font-size: clamp(5rem, 8.4vw, 9.5rem);
+		font-weight: 620;
+		line-height: 0.88;
+		letter-spacing: -0.075em;
+	}
+
+	.introduction__name {
+		margin-top: 1.5rem;
+		font-size: clamp(1.35rem, 2.15vw, 2.7rem);
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: -0.04em;
+	}
+
+	.typing-cursor {
+		display: inline-block;
+		width: 0.52em;
+		height: 0.88em;
+		margin-left: 0.1em;
+		vertical-align: -0.08em;
+		background: #000;
+	}
+
+	.typing-cursor.is-finished {
+		animation: cursor-blink 1s steps(1, end) infinite;
+	}
+
+	.solids {
+		position: fixed;
+		z-index: 2;
+		bottom: 3.5rem;
+		left: 50%;
+		width: min(32rem, 56vw);
+		height: 4.25rem;
+		transform: translateX(-50%);
+		pointer-events: none;
+		transition: opacity 420ms ease, transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+
+	#platonic-solids {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.scroll-cue {
+		appearance: none;
+		padding: 0;
+		background: transparent;
+		position: fixed;
+		z-index: 3;
+		bottom: 0.85rem;
+		left: 50%;
+		width: 0;
+		height: 0;
+		border-top: 1.5rem solid #000;
+		border-right: 1.1rem solid transparent;
+		border-left: 1.1rem solid transparent;
+		opacity: 0;
+		transform: translate(-50%, -0.35rem);
+		pointer-events: none;
+		transition: opacity 420ms ease, transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.scroll-cue.is-visible {
+		pointer-events: auto;
+		cursor: pointer;
+		transition: opacity 420ms ease, transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+		opacity: 0.75;
+		transform: translate(-50%, 0);
+		animation: cue-bob 1.6s ease-in-out infinite 500ms;
+	}
+
+	.mission {
+		position: fixed;
+		z-index: 4;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		background: #fff;
+		font-family: "Maple Mono", ui-monospace, monospace;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(3rem) scale(0.985);
+		transition:
+			opacity 420ms ease,
+			transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s linear 760ms;
+		pointer-events: none;
+	}
+
+	.mission.is-visible {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0) scale(1);
+		transition-delay: 80ms, 0ms, 0ms;
+		pointer-events: auto;
+	}
+
+	.view-mission #portrait {
+		opacity: 0;
+		transform: translateY(-1.5rem) scale(0.985);
+		pointer-events: none;
+	}
+
+	.view-mission .introduction {
+		opacity: 0;
+		transform: translateY(calc(-50% - 2rem));
+	}
+
+	.view-mission .solids {
+		opacity: 0;
+		transform: translate(-50%, 0.8rem);
+	}
+
+	.view-mission .scroll-cue {
+		opacity: 0;
+		transform: translate(-50%, 0.75rem);
+		animation: none;
+		pointer-events: none;
+	}
+
+	.mission__copy {
+		position: absolute;
+		z-index: 3;
+		top: 50%;
+		left: 50%;
+		width: max-content;
+		max-width: 96vw;
+		margin: 0;
+		white-space: nowrap;
+		font-size: clamp(1rem, 2.85vw, 3.5rem);
+		font-weight: 520;
+		line-height: 1.2;
+		letter-spacing: -0.045em;
+		opacity: 0;
+		transform: translate(-50%, calc(-50% + 1.25rem));
+		transform-origin: top center;
+		transition:
+			top 900ms cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 700ms ease,
+			transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.mission.is-cv-visible .mission__copy {
+		top: 2.25rem;
+		opacity: 0.78;
+		transform: translate(-50%, 0) scale(0.68);
+	}
+
+	.mission__copy.is-active {
+		opacity: 1;
+		transform: translate(-50%, -50%);
+	}
+
+
+	.reduce-motion .mission__copy {
+		transition: none;
+	}
+
+	@keyframes cursor-blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	@keyframes cue-bob {
+		0%,
+		100% {
+			transform: translate(-50%, 0);
+		}
+		50% {
+			transform: translate(-50%, 0.3rem);
+		}
+	}
+
+	@media (max-width: 759px) {
+		.introduction {
+			top: 59%;
+			right: 6vw;
+			left: 6vw;
+			transform: none;
+		}
+
+		.introduction__hello {
+			font-size: clamp(3.5rem, 16vw, 6rem);
+		}
+
+		.introduction__name {
+			margin-top: 0.8rem;
+			font-size: clamp(1rem, 4.25vw, 1.45rem);
+		}
+
+		.solids {
+			bottom: 3.1rem;
+			width: 80vw;
+			height: 3.4rem;
+		}
+
+		.view-mission .introduction {
+			transform: translateY(-2rem);
+		}
+
+		.mission.is-cv-visible .mission__copy {
+			top: 1.35rem;
+			transform: translate(-50%, 0) scale(0.48);
+		}
+
+		.scroll-cue {
+			bottom: 0.65rem;
+		}
+	}
+</style>
