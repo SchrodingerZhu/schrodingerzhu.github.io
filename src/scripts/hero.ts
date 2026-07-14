@@ -314,11 +314,17 @@ let cvReady = false;
 function resetCvScroll() {
 	if (!cvScroll) return;
 	cvScroll.scrollTop = 0;
+	syncMissionScroll();
+}
+
+function syncMissionScroll() {
+	if (!missionCopy || !cvScroll) return;
+	missionCopy.style.setProperty("--mission-scroll-y", `${-cvScroll.scrollTop}px`);
 }
 
 function trackMissionCursor() {
 	if (!missionCopy) return;
-	if (cvReady || window.innerWidth > 759) {
+	if (cvReady) {
 		missionCopy.style.removeProperty("--mission-track-x");
 		return;
 	}
@@ -338,6 +344,8 @@ function revealCv() {
 	missionCopy?.style.removeProperty("--mission-track-x");
 	cvScroll?.focus({ preventScroll: true });
 }
+
+cvScroll?.addEventListener("scroll", syncMissionScroll, { passive: true });
 
 function typeMission() {
 	if (missionStarted || !missionCopy || !missionText || !missionCursor) return;
