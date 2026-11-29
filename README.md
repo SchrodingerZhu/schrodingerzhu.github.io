@@ -8,6 +8,12 @@ The Astro source lives on the `source` branch. Pushing that branch triggers `.gi
 
 Run the same production checks locally with `npm run build:production`, or use the fully pinned one-shot path: `nix develop -c npm run build:repro`.
 
+## Slide decks
+
+A deck is a page under `src/pages/presentation/` that plays the pages of a PDF deck as SVG and animates each slide when the talk reaches it. Its animations are in `src/scripts/presentation/`, one function per slide.
+
+`scripts/export-slides.sh DECK.pdf NAME` writes the pages to `public/presentation/NAME/` and copies the PDF next to them; run it again after the PDF changes. In a deck, the arrow keys, Space, Page Up/Down, and a click or tap move between slides, Home and End jump to the ends, and `F` toggles full screen. `#7` in the address opens slide 7, and `?still` turns the animations off.
+
 ## Development environment
 
 Run `direnv allow` once to enter the Nix development shell automatically, or use `nix develop` manually. Then run `npm install` and `npm run dev` from this repository root.

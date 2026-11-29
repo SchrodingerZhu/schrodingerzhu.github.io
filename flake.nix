@@ -21,7 +21,11 @@
         in
         {
           default = pkgs.mkShell {
-            packages = [ pkgs.nodejs_24 ];
+            packages = [
+              pkgs.nodejs_24
+              # pdfinfo and pdftocairo for scripts/export-slides.sh.
+              pkgs.poppler-utils
+            ];
           };
         }
       );
