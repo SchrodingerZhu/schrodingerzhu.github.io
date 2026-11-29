@@ -667,6 +667,21 @@ const career: Choreography = (scene) => {
 	scene.rest.fade({ at: path.pass() });
 };
 
+/** Backup: the chapters come up in order, each with its sections. */
+const chapters: Choreography = (scene) => {
+	heading(scene);
+	panels(scene).forEach((card, index) => {
+		const start = 0.15 + 0.12 * index;
+		const inside = contents(scene, card);
+		scene.pick(card).rise({ at: start });
+		const number = inside.shapes().filled(NAVY).leaves[0];
+		if (number) labeled(scene, number).pop({ at: start + 0.12, together: true });
+		inside.rows(3).forEach((row, line) => {
+			row.rise({ at: start + 0.15 + 0.035 * line, from: "left", distance: 2 });
+		});
+	});
+};
+
 const slides: [string, Choreography][] = [
 	["Six-Month Review, Fall 2026", cover(230)],
 	["A Dynamic Space-Time Problem", spaceTime],
@@ -689,6 +704,8 @@ const slides: [string, Choreography][] = [
 	["Publications and Talks", publications],
 	["Career Development", career],
 	["Thank you", cover(0)],
+	["Backup · Thesis Outline: Chapters 1–4", chapters],
+	["Backup · Thesis Outline: Chapters 5–7 and Appendix", chapters],
 ];
 
 export const deck: Deck = {

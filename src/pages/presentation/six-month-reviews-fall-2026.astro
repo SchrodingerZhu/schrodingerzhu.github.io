@@ -1,4 +1,7 @@
 ---
+import SlideMenu from "../../components/SlideMenu.astro";
+import { deck } from "../../scripts/presentation/six-month-reviews-fall-2026";
+
 const title = "Six-Month Review · Fall 2026";
 const document = "/presentation/six-month-reviews-fall-2026.pdf";
 ---
@@ -16,6 +19,7 @@ const document = "/presentation/six-month-reviews-fall-2026.pdf";
 	</head>
 	<body>
 		<main id="stage" role="img" aria-label={title}></main>
+		<SlideMenu slides={deck.slides} pages={deck.pages} />
 		<noscript>
 			<p>These slides need JavaScript. They are also available as a <a href={document}>PDF</a>.</p>
 		</noscript>
@@ -25,7 +29,8 @@ const document = "/presentation/six-month-reviews-fall-2026.pdf";
 			import { deck } from "../../scripts/presentation/six-month-reviews-fall-2026";
 
 			const stage = document.querySelector<HTMLElement>("#stage");
-			if (stage) present(stage, deck);
+			const menu = document.querySelector<HTMLDialogElement>("#slide-menu");
+			if (stage) present(stage, deck, menu);
 		</script>
 
 		<style is:global>

@@ -1,3 +1,4 @@
+import { attachMenu } from "./menu";
 import { Scene, type Choreography } from "./scene";
 
 export interface Slide {
@@ -21,9 +22,13 @@ const IDLE = 2000;
 /**
  * Shows the deck in `stage`, one page at a time. A slide plays its
  * choreography when the talk moves forward to it; going back shows the
- * finished slide.
+ * finished slide. A right click, Win+Space, or "/" opens the slide menu.
  */
-export function present(stage: HTMLElement, deck: Deck): void {
+export function present(
+	stage: HTMLElement,
+	deck: Deck,
+	menuDialog: HTMLDialogElement | null = null,
+): void {
 	const count = deck.slides.length;
 	const still =
 		window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -88,7 +93,30 @@ export function present(stage: HTMLElement, deck: Deck): void {
 		else void document.documentElement.requestFullscreen();
 	}
 
+	const menu = menuDialog
+		? attachMenu(menuDialog, {
+				current: () => current,
+				open: (index) => void show(index, true),
+				toggleFullscreen,
+			})
+		: null;
+	window.addEventListener("contextmenu", (event) => {
+		if (!menu) return;
+		event.preventDefault();
+		menu.toggle();
+	});
+
 	window.addEventListener("keydown", (event) => {
+		if (menu) {
+			const launcher = event.metaKey && event.code === "Space";
+			if (launcher || (event.key === "/" && !menu.open)) {
+				event.preventDefault();
+				menu.toggle();
+				return;
+			}
+			// While the menu is open, the keyboard belongs to it.
+			if (menu.open) return;
+		}
 		if (event.metaKey || event.ctrlKey || event.altKey) return;
 		if (FORWARD.has(event.key)) void show(current + 1, true);
 		else if (BACK.has(event.key)) void show(current - 1, false);
@@ -103,7 +131,7 @@ export function present(stage: HTMLElement, deck: Deck): void {
 	// lands on the left third of the stage.
 	let pressedAt: number | null = null;
 	stage.addEventListener("pointerdown", (event) => {
-		pressedAt = event.clientX;
+		if (event.button === 0) pressedAt = event.clientX;
 	});
 	stage.addEventListener("pointerup", (event) => {
 		if (pressedAt === null) return;

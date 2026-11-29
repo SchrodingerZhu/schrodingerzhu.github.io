@@ -12,7 +12,7 @@ Run the same production checks locally with `npm run build:production`, or use t
 
 A deck is a page under `src/pages/presentation/` that plays the pages of a PDF deck as SVG and animates each slide when the talk reaches it. Its animations are in `src/scripts/presentation/`, one function per slide.
 
-`scripts/export-slides.sh DECK.pdf NAME` writes the pages to `public/presentation/NAME/` and copies the PDF next to them; run it again after the PDF changes. In a deck, the arrow keys, Space, Page Up/Down, and a click or tap move between slides, Home and End jump to the ends, and `F` toggles full screen. `#7` in the address opens slide 7, and `?still` turns the animations off.
+`scripts/export-slides.sh DECK.pdf NAME` writes the pages to `public/presentation/NAME/` and copies the PDF next to them; run it again after the PDF changes. In a deck, the arrow keys, Space, Page Up/Down, and a click or tap move between slides, Home and End jump to the ends, and `F` toggles full screen. A right click, Win+Space, or `/` opens the slide menu, which lists the slides and holds the full-screen switch. `#7` in the address opens slide 7, and `?still` turns the animations off.
 
 ## Development environment
 
@@ -20,7 +20,7 @@ Run `direnv allow` once to enter the Nix development shell automatically, or use
 
 Build from the pinned Nix and npm inputs in one shot with `nix develop -c npm run build:repro`.
 
-Maple Mono is self-hosted from upstream commit `3c8c9234de17999f38ca40119b2fe3478eba108d` under the included OFL license.
+Maple Mono is self-hosted from upstream commit `3c8c9234de17999f38ca40119b2fe3478eba108d` under the included OFL license. Montserrat, the typeface of the slide menu, is self-hosted from version 7.200 as a Latin subset, under the included OFL license.
 
 ## 🚀 Project Structure
 

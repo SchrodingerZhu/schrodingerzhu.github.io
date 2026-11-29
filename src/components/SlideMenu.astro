@@ -1,0 +1,346 @@
+---
+// The slide menu of a deck: a search field, the slides, and the full-screen
+// switch. src/scripts/presentation/menu.ts gives it its behavior.
+interface Props {
+	slides: readonly { title: string }[];
+	/** Folder with one SVG per page, named 01.svg, 02.svg, and so on. */
+	pages: string;
+}
+
+const { slides, pages } = Astro.props;
+const page = (index: number) => String(index + 1).padStart(2, "0");
+---
+
+<dialog id="slide-menu" class="menu" aria-label="Slides">
+	<div class="menu__panel">
+		<header class="menu__search">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<circle cx="10.5" cy="10.5" r="6.5"></circle>
+				<path d="m15.5 15.5 5 5"></path>
+			</svg>
+			<input
+				data-menu-search
+				type="text"
+				role="combobox"
+				aria-label="Go to slide"
+				aria-expanded="true"
+				aria-controls="slide-menu-list"
+				aria-autocomplete="list"
+				placeholder="Go to slide…"
+				autocomplete="off"
+				spellcheck="false"
+			/>
+			<span data-menu-position class="menu__position"></span>
+		</header>
+
+		<ul id="slide-menu-list" data-menu-list class="menu__list" role="listbox" aria-label="Slides">
+			{
+				slides.map((slide, index) => (
+					<li
+						id={`slide-menu-option-${index}`}
+						class="menu__option"
+						role="option"
+						aria-selected="false"
+						data-menu-option={`${page(index)} ${slide.title.toLowerCase()}`}
+						data-index={index}
+					>
+						<img
+							src={`${pages}/${page(index)}.svg`}
+							alt=""
+							width="80"
+							height="45"
+							loading="lazy"
+							decoding="async"
+						/>
+						<span class="menu__number">{page(index)}</span>
+						<span class="menu__title">{slide.title}</span>
+					</li>
+				))
+			}
+		</ul>
+		<p data-menu-empty class="menu__empty" hidden>No slide matches.</p>
+
+		<footer class="menu__actions">
+			<button data-menu-fullscreen class="menu__button" type="button" aria-pressed="false">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>
+				</svg>
+				<span data-menu-fullscreen-label>Full screen</span>
+			</button>
+			<p class="menu__keys" aria-hidden="true">
+				<span><kbd>↑</kbd><kbd>↓</kbd> Select</span>
+				<span><kbd>↵</kbd> Open</span>
+				<span><kbd>Esc</kbd> Close</span>
+			</p>
+		</footer>
+	</div>
+</dialog>
+
+<style>
+	@font-face {
+		font-family: "Montserrat";
+		font-weight: 400;
+		font-display: swap;
+		src: url("/fonts/montserrat/Montserrat-Regular.woff2") format("woff2");
+	}
+
+	@font-face {
+		font-family: "Montserrat";
+		font-weight: 600;
+		font-display: swap;
+		src: url("/fonts/montserrat/Montserrat-SemiBold.woff2") format("woff2");
+	}
+
+	/* The palette of the decks: Rochester navy and dandelion, with azure. */
+	.menu {
+		--navy: #001e5f;
+		--dandelion: #ffd82b;
+		--azure: #2a5fc4;
+		--mist: #9fb7e4;
+
+		width: min(46rem, calc(100vw - 2rem));
+		max-height: min(36rem, calc(100vh - 3rem));
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid rgb(159 183 228 / 0.35);
+		border-radius: 1.1rem;
+		background: var(--navy);
+		box-shadow: 0 1.5rem 4rem rgb(0 8 30 / 0.55);
+		color: #fff;
+		font-family: "Montserrat", system-ui, sans-serif;
+		font-size: 0.95rem;
+	}
+
+	.menu[open] {
+		display: flex;
+		animation: menu-enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.menu::backdrop {
+		background: rgb(0 12 40 / 0.5);
+		backdrop-filter: blur(6px);
+	}
+
+	.menu__panel {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+		min-height: 0;
+	}
+
+	.menu__search {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 1.15rem 1.4rem 1.25rem;
+	}
+
+	/* The rule under a frame title, here under the search field. */
+	.menu__search::after {
+		position: absolute;
+		bottom: 0;
+		left: 1.4rem;
+		width: 3.5rem;
+		height: 0.22rem;
+		border-radius: 1rem;
+		background: var(--dandelion);
+		content: "";
+	}
+
+	.menu svg {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.menu__search svg {
+		color: var(--mist);
+	}
+
+	.menu__search input {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		outline: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: 1.2rem;
+		font-weight: 600;
+	}
+
+	.menu__search input::placeholder {
+		color: var(--mist);
+		font-weight: 400;
+		opacity: 1;
+	}
+
+	.menu__position {
+		color: var(--mist);
+		font-size: 0.8rem;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.menu__list {
+		flex: 1;
+		min-height: 0;
+		margin: 0.4rem 0 0;
+		padding: 0.5rem 0.6rem;
+		overflow-y: auto;
+		list-style: none;
+		/* Rows fade out where they scroll under the search field or the actions. */
+		mask-image: linear-gradient(
+			to bottom,
+			transparent,
+			#000 0.7rem,
+			#000 calc(100% - 0.7rem),
+			transparent
+		);
+		scrollbar-color: var(--azure) transparent;
+		scrollbar-width: thin;
+	}
+
+	.menu__option {
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0.9rem;
+		padding: 0.4rem 0.8rem 0.4rem 0.5rem;
+		border-radius: 0.7rem;
+		cursor: pointer;
+	}
+
+	.menu__option[hidden] {
+		display: none;
+	}
+
+	.menu__option[aria-selected="true"] {
+		background: rgb(42 95 196 / 0.42);
+	}
+
+	.menu__option img {
+		display: block;
+		width: 5rem;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		border-radius: 0.3rem;
+		background: #fff;
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+	}
+
+	.menu__number {
+		min-width: 2.1rem;
+		padding: 0.12rem 0;
+		border-radius: 1rem;
+		background: var(--azure);
+		font-size: 0.75rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+	}
+
+	.menu__title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.menu__option[aria-current] .menu__number {
+		background: var(--dandelion);
+		color: var(--navy);
+	}
+
+	.menu__option[aria-current] .menu__title {
+		font-weight: 600;
+	}
+
+	.menu__empty {
+		margin: 0;
+		padding: 1.5rem 1.4rem 2rem;
+		color: var(--mist);
+	}
+
+	.menu__actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.7rem 0.9rem;
+		border-top: 1px solid rgb(159 183 228 / 0.22);
+	}
+
+	.menu__button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 1rem 0.5rem 0.8rem;
+		border: 0;
+		border-radius: 2rem;
+		background: var(--dandelion);
+		color: var(--navy);
+		cursor: pointer;
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
+	.menu__button svg {
+		width: 1rem;
+		height: 1rem;
+		stroke-width: 2.6;
+	}
+
+	.menu__button:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+
+	.menu__keys {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.3rem 1rem;
+		margin: 0;
+		color: var(--mist);
+		font-size: 0.75rem;
+	}
+
+	.menu__keys kbd {
+		display: inline-block;
+		min-width: 1.4em;
+		margin-right: 0.25em;
+		padding: 0.05em 0.35em;
+		border: 1px solid rgb(159 183 228 / 0.45);
+		border-radius: 0.35rem;
+		font: inherit;
+		text-align: center;
+	}
+
+	@keyframes menu-enter {
+		from {
+			opacity: 0;
+			transform: translateY(0.8rem) scale(0.98);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.menu[open] {
+			animation: none;
+		}
+	}
+
+	@media (max-width: 34rem) {
+		.menu__keys {
+			display: none;
+		}
+	}
+</style>
