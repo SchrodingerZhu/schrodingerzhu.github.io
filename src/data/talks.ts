@@ -25,6 +25,11 @@ export const folders: readonly Folder[] = [
 				about: "The Reussir programming language, reussir-lang.org",
 			},
 			{
+				name: "Spring Six-Month Review.pdf",
+				href: "/presentation/six-month-reviews-spring-2026.pdf",
+				about: "Six-month review, spring 2026",
+			},
+			{
 				name: "Bridging Performance and Reliability.pdf",
 				href: "/presentation/llvm-dev-2026-baremetal-heap-allocator.pdf",
 				about: `${LLVM}, technical talk`,
