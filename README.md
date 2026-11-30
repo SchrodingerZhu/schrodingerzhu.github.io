@@ -14,6 +14,10 @@ A deck is a page under `src/pages/presentation/` that plays the pages of a PDF d
 
 `scripts/export-slides.sh DECK.pdf NAME` writes the pages to `public/presentation/NAME/` and copies the PDF next to them; run it again after the PDF changes. In a deck, the arrow keys, Space, Page Up/Down, and a click or tap move between slides, Home and End jump to the ends, and `F` toggles full screen. A right click, Win+Space, or `/` opens the slide menu, which lists the slides and holds the full-screen switch. `#7` in the address opens slide 7, and `?still` turns the animations off.
 
+## Talks
+
+`/talks` is a desktop in the style of Windows 95 with one folder per year; a folder opens a window with the decks of that year. `src/data/talks.ts` lists the folders and their files, and the PDFs are in `public/presentation/`. The icons come from Chicago95 and ReactOS; `public/talks/icons/CREDITS.txt` names their sources and licenses.
+
 ## Development environment
 
 Run `direnv allow` once to enter the Nix development shell automatically, or use `nix develop` manually. Then run `npm install` and `npm run dev` from this repository root.

@@ -1,0 +1,507 @@
+---
+import { folders } from "../data/talks";
+
+const icons = "/talks/icons";
+const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" : "pdf"}-32.png`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="Slides of Yifan Zhu's talks." />
+		<meta name="theme-color" content="#008080" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<title>Talks</title>
+		<noscript>
+			<style>
+				.window[hidden] {
+					display: flex;
+				}
+			</style>
+		</noscript>
+	</head>
+	<body>
+		<main class="desktop" data-desktop>
+			<h1 class="visually-hidden">Talks</h1>
+
+			<ul class="desktop__icons">
+				{
+					folders.map((folder) => (
+						<li>
+							<a class="icon icon--desktop" href={`#${folder.name}`} data-open={folder.name}>
+								<img src={`${icons}/folder-32.png`} alt="" width="32" height="32" />
+								<span>{folder.name}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+
+			<p class="watermark">
+				Yifan Zhu · Talks<br />
+				Icons from <a href="https://github.com/grassmunk/Chicago95">Chicago95</a>. Start menu
+				artwork from <a href="https://reactos.org/">ReactOS</a>.
+			</p>
+
+			{
+				folders.map((folder, order) => (
+					<section
+						class="window"
+						id={folder.name}
+						aria-labelledby={`title-${folder.name}`}
+						style={`--order: ${order}`}
+						data-window
+						hidden
+					>
+						<header class="window__title" data-title>
+							<img src={`${icons}/folder-16.png`} alt="" width="16" height="16" />
+							<h2 id={`title-${folder.name}`}>{folder.name}</h2>
+							<button type="button" aria-label="Minimize" data-minimize>
+								<svg viewBox="0 0 16 14" aria-hidden="true"><path d="M4 9h6v2H4z" /></svg>
+							</button>
+							<button type="button" aria-label="Maximize" data-maximize>
+								<svg viewBox="0 0 16 14" aria-hidden="true">
+									<path fill-rule="evenodd" d="M3 2h9v9H3zm1 2v6h7V4z" />
+								</svg>
+							</button>
+							<button type="button" aria-label="Close" data-close>
+								<svg viewBox="0 0 16 14" aria-hidden="true">
+									<path d="M4 3h2l2 2 2-2h2L9 6l3 3h-2L8 7 6 9H4l3-3z" />
+								</svg>
+							</button>
+						</header>
+
+						<ul class="window__files" data-files>
+							{
+								folder.talks.map((talk) => (
+									<li>
+										<a
+											class="icon"
+											href={talk.href}
+											target="_blank"
+											rel="noopener"
+											data-about={talk.about}
+										>
+											<img src={fileIcon(talk.href)} alt="" width="32" height="32" />
+											<span>{talk.name}</span>
+										</a>
+									</li>
+								))
+							}
+						</ul>
+
+						<footer class="window__status">
+							<p>{folder.talks.length} object(s)</p>
+							<p data-status></p>
+						</footer>
+					</section>
+				))
+			}
+		</main>
+
+		<nav id="start-menu" class="start-menu" aria-label="Start" data-start-menu hidden>
+			{
+				folders.map((folder) => (
+					<a href={`#${folder.name}`} data-open={folder.name}>
+						<img src={`${icons}/folder-32.png`} alt="" width="32" height="32" />
+						{folder.name}
+					</a>
+				))
+			}
+			<hr />
+			<a href="/">
+				<img src={`${icons}/home-32.png`} alt="" width="32" height="32" />
+				Home
+			</a>
+		</nav>
+
+		<footer class="taskbar">
+			<button
+				class="taskbar__start"
+				type="button"
+				aria-expanded="false"
+				aria-controls="start-menu"
+				data-start
+			>
+				<img src={`${icons}/reactos-start.png`} alt="" width="25" height="20" />
+				Start
+			</button>
+			{
+				folders.map((folder) => (
+					<button class="taskbar__task" type="button" aria-pressed="false" data-task={folder.name} hidden>
+						<img src={`${icons}/folder-16.png`} alt="" width="16" height="16" />
+						<span>{folder.name}</span>
+					</button>
+				))
+			}
+			<time class="taskbar__clock" data-clock></time>
+		</footer>
+
+		<script src="../scripts/talks.ts"></script>
+
+		<style is:global>
+			:root {
+				--face: #c0c0c0;
+				--navy: #000080;
+				--taskbar: 28px;
+				/* The bevels of the classic controls, drawn as inset shadows. */
+				--raised: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080,
+					inset 2px 2px #fff;
+				--button: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080,
+					inset 2px 2px #dfdfdf;
+				--pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf,
+					inset 2px 2px #808080;
+				--field: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf,
+					inset 2px 2px #0a0a0a;
+				--well: inset -1px -1px #fff, inset 1px 1px #808080;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				height: 100%;
+				margin: 0;
+				overflow: hidden;
+				background: #008080;
+				color: #000;
+				font:
+					12px/1.25 "MS Sans Serif",
+					"Microsoft Sans Serif",
+					Tahoma,
+					Arial,
+					sans-serif;
+			}
+
+			img {
+				display: block;
+				flex: none;
+				image-rendering: pixelated;
+			}
+
+			button {
+				color: inherit;
+				font: inherit;
+			}
+
+			.visually-hidden {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			.desktop {
+				position: fixed;
+				inset: 0 0 var(--taskbar);
+				overflow: hidden;
+			}
+
+			.desktop__icons {
+				display: flex;
+				flex-flow: column wrap;
+				align-content: flex-start;
+				gap: 12px 4px;
+				height: 100%;
+				margin: 0;
+				padding: 8px 4px;
+				list-style: none;
+			}
+
+			/* A desktop shortcut or a file in a folder: a picture over its name. */
+			.icon {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 4px;
+				width: 100px;
+				padding: 2px;
+				color: inherit;
+				text-align: center;
+				text-decoration: none;
+				overflow-wrap: break-word;
+				outline: 0;
+			}
+
+			.icon span {
+				padding: 1px 3px;
+				border: 1px dotted transparent;
+			}
+
+			.icon:is(:hover, :focus-visible) span {
+				background: var(--navy);
+				color: #fff;
+			}
+
+			.icon:focus-visible span {
+				border-color: #fff;
+			}
+
+			.icon--desktop {
+				width: 76px;
+				color: #fff;
+			}
+
+			.watermark {
+				position: absolute;
+				right: 12px;
+				bottom: 8px;
+				max-width: calc(100% - 24px);
+				margin: 0;
+				color: #fff;
+				line-height: 1.5;
+				text-align: right;
+			}
+
+			.watermark a {
+				color: inherit;
+			}
+
+			.window {
+				position: absolute;
+				/* --x and --y hold the place a window was dragged to. */
+				top: var(--y, calc(24px + var(--order) * 24px));
+				left: var(--x, calc(104px + var(--order) * 24px));
+				display: flex;
+				flex-direction: column;
+				width: min(520px, 100% - 8px);
+				height: min(330px, 100% - 8px);
+				padding: 3px;
+				background: var(--face);
+				box-shadow: var(--raised);
+			}
+
+			.window[hidden] {
+				display: none;
+			}
+
+			.window.is-maximized {
+				inset: 0;
+				width: auto;
+				height: auto;
+			}
+
+			.window__title {
+				display: flex;
+				align-items: center;
+				gap: 3px;
+				padding: 2px;
+				background: #808080;
+				color: var(--face);
+				cursor: default;
+				touch-action: none;
+				user-select: none;
+			}
+
+			.window.is-active .window__title {
+				background: var(--navy);
+				color: #fff;
+			}
+
+			.window__title h2 {
+				flex: 1;
+				min-width: 0;
+				margin: 0;
+				overflow: hidden;
+				font-size: inherit;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.window__title button {
+				flex: none;
+				width: 16px;
+				height: 14px;
+				padding: 0;
+				border: 0;
+				background: var(--face);
+				box-shadow: var(--button);
+				color: #000;
+			}
+
+			.window__title button:active {
+				box-shadow: var(--pressed);
+			}
+
+			.window__title [data-maximize] {
+				margin-left: -3px;
+			}
+
+			.window__title svg {
+				display: block;
+				fill: currentColor;
+				shape-rendering: crispEdges;
+			}
+
+			.window__files {
+				display: grid;
+				flex: 1;
+				grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+				align-content: start;
+				justify-items: center;
+				gap: 14px 4px;
+				min-height: 0;
+				margin: 2px 0 0;
+				padding: 10px 6px;
+				overflow-y: auto;
+				background: #fff;
+				box-shadow: var(--field);
+				list-style: none;
+			}
+
+			.window__status {
+				display: flex;
+				gap: 2px;
+				margin-top: 2px;
+			}
+
+			.window__status p {
+				min-height: 19px;
+				margin: 0;
+				padding: 2px 4px;
+				overflow: hidden;
+				box-shadow: var(--well);
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.window__status p:first-child {
+				flex: none;
+				width: 96px;
+			}
+
+			.window__status p:last-child {
+				flex: 1;
+			}
+
+			.taskbar {
+				position: fixed;
+				inset: auto 0 0;
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				height: var(--taskbar);
+				padding: 4px 2px 2px;
+				background: var(--face);
+				box-shadow:
+					inset 0 1px #dfdfdf,
+					inset 0 2px #fff;
+			}
+
+			.taskbar button {
+				display: flex;
+				flex: none;
+				align-items: center;
+				gap: 4px;
+				height: 22px;
+				padding: 0 6px 0 4px;
+				border: 0;
+				background: var(--face);
+				box-shadow: var(--button);
+			}
+
+			.taskbar button:focus-visible {
+				outline: 1px dotted #000;
+				outline-offset: -4px;
+			}
+
+			.taskbar button[hidden] {
+				display: none;
+			}
+
+			.taskbar__start {
+				font-weight: bold;
+			}
+
+			.taskbar button:is(:active, [aria-expanded="true"], [aria-pressed="true"]) {
+				box-shadow: var(--pressed);
+			}
+
+			.taskbar__task {
+				flex: 0 1 160px;
+				min-width: 0;
+			}
+
+			/* The task of the window in front is pressed in, over a dither. */
+			.taskbar__task[aria-pressed="true"] {
+				background: repeating-conic-gradient(#fff 0 25%, var(--face) 0 50%) 0 0 / 2px 2px;
+				font-weight: bold;
+			}
+
+			.taskbar__task span {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
+			.taskbar__clock {
+				margin-left: auto;
+				padding: 0 10px;
+				box-shadow: var(--well);
+				line-height: 22px;
+				white-space: nowrap;
+			}
+
+			.start-menu {
+				position: fixed;
+				bottom: calc(var(--taskbar) - 4px);
+				left: 2px;
+				z-index: 1;
+				min-width: 168px;
+				/* Tall enough for the name on the banner. */
+				min-height: 106px;
+				padding: 3px 3px 3px 24px;
+				background: var(--face);
+				box-shadow: var(--raised);
+			}
+
+			.start-menu[hidden] {
+				display: none;
+			}
+
+			.start-menu::before {
+				position: absolute;
+				inset: 3px auto 3px 3px;
+				width: 21px;
+				background: #8ab3db url("/talks/icons/reactos-banner.png") left bottom no-repeat;
+				content: "";
+			}
+
+			.start-menu a {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				padding: 4px 28px 4px 8px;
+				color: inherit;
+				text-decoration: none;
+				outline: 0;
+			}
+
+			.start-menu a:is(:hover, :focus-visible) {
+				background: var(--navy);
+				color: #fff;
+			}
+
+			.start-menu hr {
+				height: 2px;
+				margin: 3px 1px;
+				border: 0;
+				background: linear-gradient(#808080 50%, #fff 0);
+			}
+
+			@media (max-width: 640px) {
+				.window {
+					top: var(--y, calc(8px + var(--order) * 24px));
+					left: var(--x, 4px);
+				}
+			}
+		</style>
+	</body>
+</html>

@@ -1,7 +1,10 @@
 <div id="cv-scroll" class="cv-shell" aria-label="Curriculum vitae" tabindex="0">
 	<article class="cv">
 		<header class="cv__header cv-reveal">
-			<p class="cv__eyebrow">Curriculum Vitae</p>
+			<p class="cv__eyebrow">
+				<span>Curriculum Vitae</span>
+				<a href="/talks">Talks →</a>
+			</p>
 			<h2>Yifan Zhu</h2>
 			<address class="cv__contact">
 				<a id="cv-email" role="link" tabindex="0" aria-label="Email address; hover or focus to reveal">
@@ -462,12 +465,21 @@
 	}
 
 	.cv__eyebrow {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
 		grid-column: 1 / -1;
 		margin: 0 0 -1.4rem;
 		font-size: 0.68rem;
 		font-weight: 650;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
+	}
+
+	/* The name below rises into this line; the link stays above it. */
+	.cv__eyebrow a {
+		position: relative;
+		z-index: 1;
 	}
 
 	.cv__header h2 {
