@@ -20,9 +20,9 @@ export const folders: readonly Folder[] = [
 		name: "2026",
 		talks: [
 			{
-				name: "Reussir.pdf",
-				href: "/presentation/six-month-reviews-spring-2026.pdf",
-				about: "Six-month review, spring 2026",
+				name: "Reussir.html",
+				href: "https://reussir-lang.org/",
+				about: "The Reussir programming language, reussir-lang.org",
 			},
 			{
 				name: "Bridging Performance and Reliability.pdf",

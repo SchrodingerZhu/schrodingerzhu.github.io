@@ -2,7 +2,7 @@
 import { folders } from "../data/talks";
 
 const icons = "/talks/icons";
-const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" : "pdf"}-32.png`;
+const fileIcon = (name: string) => `${icons}/${name.endsWith(".html") ? "html" : "pdf"}-32.png`;
 ---
 
 <!doctype html>
@@ -85,7 +85,7 @@ const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" :
 											rel="noopener"
 											data-about={talk.about}
 										>
-											<img src={fileIcon(talk.href)} alt="" width="32" height="32" />
+											<img src={fileIcon(talk.name)} alt="" width="32" height="32" />
 											<span>{talk.name}</span>
 										</a>
 									</li>
