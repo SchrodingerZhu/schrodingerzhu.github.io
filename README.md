@@ -16,7 +16,7 @@ A deck is a page under `src/pages/presentation/` that plays the pages of a PDF d
 
 ## Talks
 
-`/talks` is a desktop in the style of Windows 95 with one folder per year; a folder opens a window with the decks of that year. `src/data/talks.ts` lists the folders and their files, and the PDFs are in `public/presentation/`. The icons come from Chicago95 and ReactOS; `public/talks/icons/CREDITS.txt` names their sources and licenses.
+`/talks` is a desktop in the style of Windows 95 with one folder per year; a folder opens a window with the decks of that year. `src/data/talks.ts` lists the folders and their files, and the PDFs are in `public/presentation/`. The wallpaper and the icons come from Chicago95 and ReactOS; `public/talks/CREDITS.txt` names their sources and licenses.
 
 ## Development environment
 

@@ -11,7 +11,7 @@ const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" :
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="description" content="Slides of Yifan Zhu's talks." />
-		<meta name="theme-color" content="#008080" />
+		<meta name="theme-color" content="#000080" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<title>Talks</title>
@@ -42,8 +42,8 @@ const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" :
 
 			<p class="watermark">
 				Yifan Zhu · Talks<br />
-				Icons from <a href="https://github.com/grassmunk/Chicago95">Chicago95</a>. Start menu
-				artwork from <a href="https://reactos.org/">ReactOS</a>.
+				Wallpaper and icons from <a href="https://github.com/grassmunk/Chicago95">Chicago95</a>.
+				Start menu artwork from <a href="https://reactos.org/">ReactOS</a>.
 			</p>
 
 			{
@@ -168,7 +168,7 @@ const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" :
 				height: 100%;
 				margin: 0;
 				overflow: hidden;
-				background: #008080;
+				background: var(--navy);
 				color: #000;
 				font:
 					12px/1.25 "MS Sans Serif",
@@ -178,10 +178,14 @@ const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" :
 					sans-serif;
 			}
 
+			/* The artwork is pixel art and is shown with hard pixels at any size. */
+			body {
+				image-rendering: pixelated;
+			}
+
 			img {
 				display: block;
 				flex: none;
-				image-rendering: pixelated;
 			}
 
 			button {
@@ -202,6 +206,7 @@ const fileIcon = (href: string) => `${icons}/${href.endsWith(".html") ? "html" :
 				position: fixed;
 				inset: 0 0 var(--taskbar);
 				overflow: hidden;
+				background: url("/talks/setup.png") center / cover;
 			}
 
 			.desktop__icons {

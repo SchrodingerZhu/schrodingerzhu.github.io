@@ -1,0 +1,15 @@
+The artwork in this folder comes from two projects.
+
+setup.png
+icons/folder-16.png, icons/folder-32.png, icons/home-32.png,
+icons/html-32.png, icons/pdf-32.png
+	Chicago95, https://github.com/grassmunk/Chicago95
+	From Extras/Backgrounds/Wallpaper/Setup.png and Icons/Chicago95.
+	License: GPL-3.0-or-later / MIT.
+
+icons/reactos-start.png, icons/reactos-banner.png
+	ReactOS, https://github.com/reactos/reactos
+	Converted from base/shell/explorer/res/bmp/143.bmp and 158.bmp.
+	License: GPL-2.0-or-later.
+
+The files are unchanged apart from lossless PNG conversion and compression.
